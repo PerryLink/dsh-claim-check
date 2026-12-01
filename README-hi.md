@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-claim-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-claim-check-hero-en-light.webp" width="100%" alt="dsh-claim-check: बेंचमार्क केस claim-0026 — उद्धृत अंश शब्दशः मिलता है, संख्या 0.80 स्रोत में नहीं है, और लेबल किया गया मान d = 0.80 स्रोत के d = 0.45 का खंडन करता है, इसलिए निर्णय disproven है; दाईं ओर तीन जाँच आईडी और REP रिकॉर्ड हैं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-hero-en-light.webp" width="100%" alt="dsh-claim-check: बेंचमार्क केस claim-0026 — उद्धृत अंश शब्दशः मिलता है, संख्या 0.80 स्रोत में नहीं है, और लेबल किया गया मान d = 0.80 स्रोत के d = 0.45 का खंडन करता है, इसलिए निर्णय disproven है; दाईं ओर तीन जाँच आईडी और REP रिकॉर्ड हैं">
 </picture>
 
 # dsh-claim-check
@@ -30,8 +30,8 @@
 - **REP एकीकरण** — स्रोत स्नैपशॉट + दावा + निर्णय + जाँचें एक वैध रिकॉर्ड बनाते हैं; `claim_bind` उस एविडेंस के विरुद्ध जाँचता है जो `doc_anchor` / `cite_verify` पहले से संग्रहीत कर चुके हैं।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-claim-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-claim-check-flow-v5-light.svg" width="100%" alt="dsh-claim-check संरचना: एक दावा और उसका स्रोत पाठ शब्दशः अंश खोज, संख्या मिलान, लेबल किए गए मानों की तुलना और ध्रुवता/तीव्रता जाँचों से गुज़रते हैं, जिससे checks[] और व्युत्पन्न निर्णय बनता है जो REP v1 एविडेंस, दावा और निर्णय रिकॉर्ड में सील हो जाता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-flow-v5-light.svg" width="100%" alt="dsh-claim-check संरचना: एक दावा और उसका स्रोत पाठ शब्दशः अंश खोज, संख्या मिलान, लेबल किए गए मानों की तुलना और ध्रुवता/तीव्रता जाँचों से गुज़रते हैं, जिससे checks[] और व्युत्पन्न निर्णय बनता है जो REP v1 एविडेंस, दावा और निर्णय रिकॉर्ड में सील हो जाता है">
 </picture>
 
 *संरचना: निकालना → तुलना करना → दर्ज करना; `checks[]` और `verdict` दो आउटपुट हैं, और बिना शब्दशः अंश वाला पैराफ़्रेज़ "समर्थित" के बजाय `insufficient` है। डायग्राम के अंदर टोकन लेबल असली टूल और जाँचों के नाम हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम आता है।*
@@ -100,7 +100,7 @@ dsh --profile <name> --dump-config | grep @perrylink/dsh-claim-check
 
 ## मूल्यांकन
 
-![dsh-claim-check बेंचमार्क: 50 जमे हुए दावों वाली रिग्रेशन बेसलाइन पर असली आउटपुट — निर्णय सटीकता 1, अति-दावे की दर 0, समर्थित दावों पर झूठे अलार्म की दर 0](docs/assets/dsh-claim-check-demo.gif)
+![dsh-claim-check बेंचमार्क: 50 जमे हुए दावों वाली रिग्रेशन बेसलाइन पर असली आउटपुट — निर्णय सटीकता 1, अति-दावे की दर 0, समर्थित दावों पर झूठे अलार्म की दर 0](https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-demo.gif)
 
 *एनिमेटेड: जमे हुए `dsh-research-bench` claims v0.1.0 सेट पर `node bench/run-claims.mjs` (सहोदर बेंच चेकआउट `BENCH_DIR` से दिया गया; कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं; 2026-11-21 को दोबारा चलाया गया)। ये रिग्रेशन-बेसलाइन के आँकड़े हैं, कोई निष्पक्ष अनुमान नहीं — नीचे होल्ड-आउट सेक्शन 0.96 रिपोर्ट करता है।*
 

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-claim-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-claim-check-hero-en-light.webp" width="100%" alt="dsh-claim-check: o caso de benchmark claim-0026 — o trecho citado aparece literalmente, o número 0.80 não existe na fonte e o valor rotulado d = 0.80 contradiz o d = 0.45 da fonte, então o veredicto é disproven; à direita estão os três ids de verificação e o registro REP">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-hero-en-light.webp" width="100%" alt="dsh-claim-check: o caso de benchmark claim-0026 — o trecho citado aparece literalmente, o número 0.80 não existe na fonte e o valor rotulado d = 0.80 contradiz o d = 0.45 da fonte, então o veredicto é disproven; à direita estão os três ids de verificação e o registro REP">
 </picture>
 
 # dsh-claim-check
@@ -30,8 +30,8 @@
 - **Integração REP** — snapshot da fonte + afirmação + veredicto + verificações formam um registro válido; `claim_bind` verifica contra evidência já armazenada por `doc_anchor` / `cite_verify`.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-claim-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-claim-check-flow-v5-light.svg" width="100%" alt="dsh-claim-check estrutura: uma afirmação e o texto de sua fonte passam por localização de trechos literais, correspondência de números, comparação de valores rotulados e verificações de polaridade/força, produzindo checks[] e um veredicto derivado que é selado em um registro REP v1 de evidência, afirmação e veredicto">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-flow-v5-light.svg" width="100%" alt="dsh-claim-check estrutura: uma afirmação e o texto de sua fonte passam por localização de trechos literais, correspondência de números, comparação de valores rotulados e verificações de polaridade/força, produzindo checks[] e um veredicto derivado que é selado em um registro REP v1 de evidência, afirmação e veredicto">
 </picture>
 
 *Estrutura: extrair → comparar → registrar; `checks[]` e `verdict` são as duas saídas, e uma paráfrase sem trecho literal é `insufficient` em vez de "sustentada". Os rótulos de token dentro do diagrama são os nomes reais das ferramentas e das verificações, então a mesma imagem serve aos cinco idiomas.*
@@ -100,7 +100,7 @@ dsh --profile <name> --dump-config | grep @perrylink/dsh-claim-check
 
 ## Avaliação
 
-![dsh-claim-check benchmark: a saída real sobre a linha de base de regressão de 50 afirmações congeladas — acurácia do veredicto 1, taxa de sobreafirmação 0, taxa de falsos alarmes em afirmações sustentadas 0](docs/assets/dsh-claim-check-demo.gif)
+![dsh-claim-check benchmark: a saída real sobre a linha de base de regressão de 50 afirmações congeladas — acurácia do veredicto 1, taxa de sobreafirmação 0, taxa de falsos alarmes em afirmações sustentadas 0](https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-demo.gif)
 
 *Animado: `node bench/run-claims.mjs` sobre o conjunto congelado `dsh-research-bench` claims v0.1.0 (o checkout de bench irmão é indicado por `BENCH_DIR`; sem rede, sem chamada a modelo; reexecutado em 2026-11-21). São números de linha de base de regressão, não uma estimativa não enviesada — a seção do conjunto retido abaixo reporta 0.96.*
 
