@@ -1,0 +1,33 @@
+[
+  {
+    "path": "docs/assets/dsh-claim-check-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-claim-check real tool-result card: the claim_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the claim_check tool result from a fixture session built with the plugin's real output on a constructed synthetic source paragraph — verdict disproven, the quoted span located verbatim at characters 24–77, the number 0.80 absent from the source and the labelled value d = 0.80 contradicting the source's d = 0.45; the same turn made real claim_bind (verified) and claim_report (Markdown + SARIF) calls. Not a mockup.",
+    "real": true,
+    "input_constructed": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T14:19:35.071Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-x/toolview-claim-check-20261213/session.v4.jsonl",
+    "session_id": "toolview-claim-check-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-x/scripts/capture-real-x.mjs <token-url-file> toolview-claim-check-20261213 claim_check docs/assets/dsh-claim-check-tool-card-2026-12-13.png facts.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"claim_check\"]",
+      "card_state_ok": "[data-tool=\"claim_check\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity]",
+      "expand_card": "[data-tool=\"claim_check\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares 3 real tool calls (claim_check → claim_bind → claim_report); the capture expands the [data-tool=\"claim_check\"] card",
+      "card data-state == \"ok\"; the turn activity group \"tools\" (\"已调用工具\") is expanded",
+      "card innerText contains \"claim_check\", the constructed claim and the source paragraph",
+      "output is the tool's real render() text: \"claim_check: disproven\" + \"[pass] quote located verbatim at characters 24-77\" + \"[fail] 1 of 4 numeric literal(s) do not occur in the source: 0.80\" + \"[fail] labelled value mismatch: claim says d = 0.80, the source says d = 0.45\"",
+      "the same fixture session contains the real claim_bind (\"claim_bind: verified\") and claim_report (\"# Claim verdict\", \"**Verdict:** `disproven`\") outputs",
+      "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+    ],
+    "image_sha256": "5bc00dc7d4681b8149de0d51433bbd2217f96d546e38d69aa11201ad4d31172e",
+    "image_bytes": 125920
+  }
+]

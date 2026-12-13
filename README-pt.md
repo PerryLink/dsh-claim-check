@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-hero-en-light.webp" width="100%" alt="dsh-claim-check: o caso de benchmark claim-0026 — o trecho citado aparece literalmente, o número 0.80 não existe na fonte e o valor rotulado d = 0.80 contradiz o d = 0.45 da fonte, então o veredicto é disproven; à direita estão os três ids de verificação e o registro REP">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-claim-check: a chamada claim_check expandida na interface web do DeepSeek Harness, com os argumentos de entrada e a saída real">
+
+<sub>Cartão real do resultado da ferramenta: `claim_check` devolve `disproven` — o trecho citado é localizado literalmente nos caracteres 24–77, mas `0.80` está ausente dos quatro literais numéricos da fonte e o valor rotulado `d = 0.80` contradiz o `d = 0.45` da fonte; no mesmo turno houve chamadas reais a `claim_bind` (verified) e `claim_report` (Markdown + SARIF).</sub>
 
 # dsh-claim-check
+
+Versão atual `0.1.17`.
 
 **A fonte realmente sustenta a afirmação como ela está escrita?**
 
@@ -99,6 +100,8 @@ dsh --profile <name> --dump-config | grep @perrylink/dsh-claim-check
 | `persist` | `true` | armazena evidência + afirmação + registro |
 
 ## Avaliação
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-claim-check-tool-card-2026-12-13.png`: a saída real da ferramenta foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; este repositório não inclui `samples/quickstart`, pelo que a entrada é a entrada legal mínima construída a partir do esquema da ferramenta e do README, marcada `input_constructed: true` no spec; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas.
 
 ![dsh-claim-check benchmark: a saída real sobre a linha de base de regressão de 50 afirmações congeladas — acurácia do veredicto 1, taxa de sobreafirmação 0, taxa de falsos alarmes em afirmações sustentadas 0](https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-demo.gif)
 

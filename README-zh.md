@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-hero-zh-light.webp" width="100%" alt="dsh-claim-check 配图：基准用例 claim-0026 —— 引用片段逐字命中，数字 0.80 在原文中不存在，且标注值 d = 0.80 与原文的 d = 0.45 矛盾，判定为 disproven；右侧是三条检查编号与 REP 记录">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-tool-card-2026-12-13.png" width="100%" alt="dsh-claim-check 真实工具结果卡片：DeepSeek Harness Web UI 中 claim_check 工具调用展开后的输入参数与真实输出">
+
+<sub>真实工具结果卡片：`claim_check` 判定 `disproven` —— 引用句在源文第 24–77 字符处逐字命中，但 4 个数字中 `0.80` 不在源文，且标注值 `d = 0.80` 与源文的 `d = 0.45` 矛盾；同一轮还真实调用了 `claim_bind`（verified）与 `claim_report`（Markdown + SARIF）。</sub>
 
 # dsh-claim-check
+
+当前版本 `0.1.17`。
 
 **来源原文是否真的支持这条断言？**
 
@@ -99,6 +100,8 @@ dsh --profile <name> --dump-config | grep @perrylink/dsh-claim-check
 | `persist` | `true` | 存储证据、断言与记录 |
 
 ## 评测
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-claim-check-tool-card-2026-12-13.png`：工具的真实输出经 `make-session.mjs` 构造成宿主编校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；本仓无 `samples/quickstart`，输入是按工具 schema/README 构造的最小合法输入，spec 中标注 `input_constructed: true`；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 ![dsh-claim-check 基准评测：50 条冻结断言回归基线上的真实 stdout —— 判定准确率 1，过度断言率 0，支持类误报率 0](https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-demo.gif)
 

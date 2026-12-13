@@ -1,11 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-hero-en-light.webp" width="100%" alt="dsh-claim-check: बेंचमार्क केस claim-0026 — उद्धृत अंश शब्दशः मिलता है, संख्या 0.80 स्रोत में नहीं है, और लेबल किया गया मान d = 0.80 स्रोत के d = 0.45 का खंडन करता है, इसलिए निर्णय disproven है; दाईं ओर तीन जाँच आईडी और REP रिकॉर्ड हैं">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-tool-card-2026-12-13.png" width="100%" alt="dsh-claim-check का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में claim_check कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल का वास्तविक आउटपुट">
+
+<sub>वास्तविक टूल-परिणाम कार्ड: `claim_check` ने `disproven` दिया — उद्धृत अंश स्रोत के अक्षर 24–77 पर शब्दशः मिलता है, लेकिन स्रोत के चार संख्यात्मक अंकों में `0.80` नहीं है और लेबल-मान `d = 0.80` स्रोत के `d = 0.45` का खंडन करता है; उसी टर्न में वास्तविक `claim_bind` (verified) और `claim_report` (Markdown + SARIF) कॉल भी हुए।</sub>
 
 # dsh-claim-check
+
+वर्तमान संस्करण `0.1.17`।
 
 **क्या स्रोत वास्तव में लिखे गए दावे का समर्थन करता है?**
 
@@ -99,6 +100,8 @@ dsh --profile <name> --dump-config | grep @perrylink/dsh-claim-check
 | `persist` | `true` | एविडेंस + दावा + रिकॉर्ड संग्रहीत करता है |
 
 ## मूल्यांकन
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-claim-check-tool-card-2026-12-13.png`: टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; इस रिपॉज़िटरी में `samples/quickstart` नहीं है, इसलिए इनपुट टूल स्कीमा और README से बनाया गया न्यूनतम वैध इनपुट है और spec में `input_constructed: true` के रूप में चिह्नित है; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 ![dsh-claim-check बेंचमार्क: 50 जमे हुए दावों वाली रिग्रेशन बेसलाइन पर असली आउटपुट — निर्णय सटीकता 1, अति-दावे की दर 0, समर्थित दावों पर झूठे अलार्म की दर 0](https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-demo.gif)
 
