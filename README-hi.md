@@ -102,6 +102,8 @@ dsh --profile <name> --dump-config | grep @perrylink/dsh-claim-check
 
 ![dsh-claim-check बेंचमार्क: 50 जमे हुए दावों वाली रिग्रेशन बेसलाइन पर असली आउटपुट — निर्णय सटीकता 1, अति-दावे की दर 0, समर्थित दावों पर झूठे अलार्म की दर 0](https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-demo.gif)
 
+*इलस्ट्रेटिव मॉकअप — वास्तविक कमांड आउटपुट से रेंडर किए गए फ़्रेम; यह स्क्रीनशॉट नहीं है।*
+
 *एनिमेटेड: जमे हुए `dsh-research-bench` claims v0.1.0 सेट पर `node bench/run-claims.mjs` (सहोदर बेंच चेकआउट `BENCH_DIR` से दिया गया; कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं; 2026-11-21 को दोबारा चलाया गया)। ये रिग्रेशन-बेसलाइन के आँकड़े हैं, कोई निष्पक्ष अनुमान नहीं — नीचे होल्ड-आउट सेक्शन 0.96 रिपोर्ट करता है।*
 
 ### रिग्रेशन बेसलाइन — `dsh-research-bench` claims v0.1.0 (50 केस)

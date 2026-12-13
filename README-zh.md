@@ -102,6 +102,8 @@ dsh --profile <name> --dump-config | grep @perrylink/dsh-claim-check
 
 ![dsh-claim-check 基准评测：50 条冻结断言回归基线上的真实 stdout —— 判定准确率 1，过度断言率 0，支持类误报率 0](https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-demo.gif)
 
+*示意渲染（Illustrative mockup）：由真实命令输出渲染的示意帧，不是真实截图。*
+
 *动图是 `node bench/run-claims.mjs` 在 `dsh-research-bench` claims v0.1.0 冻结用例集上的真实 stdout（同仓 bench 目录经 `BENCH_DIR` 指定；不联网、无模型调用；2026-11-21 复跑）。这些是回归基线数字，不是无偏估计 —— 下文 held-out 一节报告 0.96。*
 
 ### 回归基线 —— `dsh-research-bench` claims v0.1.0（50 个用例）

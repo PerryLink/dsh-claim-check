@@ -102,6 +102,8 @@ dsh --profile <name> --dump-config | grep @perrylink/dsh-claim-check
 
 ![dsh-claim-check benchmark: the real stdout over the frozen 50-case claims regression baseline — verdict accuracy 1, over-claim rate 0, false-alarm rate on supported claims 0](https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-demo.gif)
 
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
+
 *Animated: `node bench/run-claims.mjs` over the frozen `dsh-research-bench` claims v0.1.0 set (sibling bench checkout supplied via `BENCH_DIR`; no network, no model call; re-run 2026-11-21). These are regression-baseline numbers, not an unbiased estimate — the held-out section below reports 0.96.*
 
 ### Regression baseline — `dsh-research-bench` claims v0.1.0 (50 cases)
