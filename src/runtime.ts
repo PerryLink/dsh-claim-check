@@ -9,6 +9,7 @@
  */
 
 import { mkdir, readFile, realpath, stat, writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import path from 'node:path'
 import {
   EvidenceStore,
@@ -213,8 +214,8 @@ export class ClaimCheckRuntime {
     if (withSnapshot.length === 0) {
       withSnapshot.push({ snapshotId: captured.snapshot.snapshotId, kind: 'record', value: 'field:text' })
     }
-    // The evidence records one claim's view of the source: different claims
-    // legitimately anchor different spans, so the claim is part of the identity.
+    // The evidence records the source plus its anchor set; two claims that
+    // anchor the same spans share the evidence instead of duplicating it.
     // Timestamps come from the immutable snapshot so re-running the same check
     // dedupes instead of failing with EVIDENCE_CONFLICT.
     const evidenceSourceRef = { ...source.sourceRef, retrievedAt: captured.snapshot.capturedAt }
@@ -222,7 +223,6 @@ export class ClaimCheckRuntime {
       'claim-check',
       source.id,
       captured.snapshot.snapshotId,
-      claim,
       ...withSnapshot.map(anchor => `${anchor.value}:${anchor.charRange?.start ?? -1}-${anchor.charRange?.end ?? -1}`),
     ])
     const claimId = stableId('cl', [claim, evidenceId])
@@ -295,6 +295,13 @@ export class ClaimCheckRuntime {
     for (const snapshotId of evidence.snapshotIds) {
       const view = await port.getSnapshot(snapshotId)
       if (view === undefined) continue
+      const actual = `sha256:${createHash('sha256').update(view.bytes).digest('hex')}`
+      if (actual !== snapshotId) {
+        throw new ClaimCheckError(
+          'STORE_ERROR',
+          `snapshot ${snapshotId} failed its integrity check (bytes no longer hash to the recorded address); refusing to evaluate the claim`,
+        )
+      }
       if (view.snapshot.mediaType.startsWith('text/')) {
         text = Buffer.from(view.bytes).toString('utf8')
         textSnapshotId = snapshotId

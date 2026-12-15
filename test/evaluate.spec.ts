@@ -27,6 +27,22 @@ describe('quote extraction', () => {
     expect(sentenceAround(S2, start)).toContain('did not reduce')
   })
 
+  it('uses Chinese sentence boundaries for polarity checks', () => {
+    const source = '第一句没有效果。该药物降低了死亡率。'
+    const result = evaluate('该药物“降低了死亡率”。', source)
+    expect(result.verdict).toBe('verified')
+  })
+
+  it('detects Chinese hedging and causal overclaim', () => {
+    const result = evaluate('该结果“可能与疗效相关”并证明了疗效。', '该结果可能与疗效相关。')
+    expect(result.verdict).toBe('contradicted')
+  })
+
+  it('recognises uppercase P as a statistical label', () => {
+    const result = evaluate('The trial reports "significant" with P = .018.', 'The trial reports significant with P = .018.')
+    expect(result.labels).toContainEqual({ label: 'p', claimValue: '.018', sourceValue: '.018', match: true })
+  })
+
   it('does not treat possessives as single-quoted spans', () => {
     expect(quotesOf("The authors' findings echo participants' outcomes.")).toEqual([])
     expect(quotesOf("The authors’ findings echo participants’ outcomes.")).toEqual([])
@@ -39,6 +55,15 @@ describe('quote extraction', () => {
     expect(quote?.charStart).toBe(source.indexOf('the treatment'))
     expect(source.slice(quote!.charStart, quote!.charEnd)).toBe('the treatment group improved significantly')
     expect(sentenceAround(source, quote!.charStart)).toContain('improved significantly')
+  })
+
+  it('matches NFKC-compatible characters and reports the raw source span', () => {
+    const source = 'The paper reports ﬁndings of note.'
+    const result = evaluate('The paper reports "findings" of note.', source)
+    expect(result.verdict).toBe('verified')
+    const quote = result.quotes[0]
+    expect(quote?.found).toBe(true)
+    expect(source.slice(quote!.charStart, quote!.charEnd)).toBe('ﬁndings')
   })
 })
 

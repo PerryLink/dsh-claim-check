@@ -43,20 +43,27 @@ export interface ClaimEvaluationResult {
   readonly labels: { readonly label: string; readonly claimValue: string; readonly sourceValue?: string; readonly match: boolean }[]
 }
 
-/** Negation cues in English text. */
-const NEGATION = /\b(?:not|no|never|none|neither|nor|without|cannot|can't|didn't|doesn't|don't|wasn't|weren't|isn't|aren't|couldn't|wouldn't)\b|n't\b/iu
+/** Negation cues in English and Chinese text. */
+const NEGATION = /\b(?:not|no|never|none|neither|nor|without|cannot|can't|didn't|doesn't|don't|wasn't|weren't|isn't|aren't|couldn't|wouldn't)\b|n't\b|不|没|无|未|非/iu
+
+/** CJK compounds containing a negation character that do not express negation. */
+const NON_NEGATING_CJK = /未来|非常|不断|不仅|不少|不同|不论|不管|无论|无锡|非正式|非法|非政府|非营利|非线性|非零|不过|不久|不妨|不禁|不料|不如|不得不/gu
+
+function hasNegationCue(text: string): boolean {
+  return NEGATION.test(text.replace(NON_NEGATING_CJK, ''))
+}
 
 /** Hedging / association cues that weaken a source sentence. */
-const HEDGE = /\b(?:may|might|could|possibly|preliminary|suggest(?:s|ed)?|associated|correlat(?:e|ed|ion)|consistent with)\b/iu
+const HEDGE = /\b(?:may|might|could|possibly|preliminary|suggest(?:s|ed)?|associated|correlat(?:e|ed|ion)|consistent with)\b|可能|也许|或许|初步|相关|关联|提示|尚需|有待|推测|疑似|潜在/iu
 
 /** Directional/result words whose negation scope matters. */
-const DIRECTION = /(?:improv|reduc|increas|decreas|significant|differ|effective|benefit|lower|higher|associated)/iu
+const DIRECTION = /(?:improv|reduc|increas|decreas|significant|differ|effective|benefit|lower|higher|associated)|改善|降低|减少|增加|提高|显著|差异|有效|获益|相关/iu
 
 /** Causal-overclaim cues in a claim. */
-const OVERCLAIM = /\b(?:proves?|proven|demonstrates?|confirms?|causes?|caused|leads? to|led to|established|definitive)\b/iu
+const OVERCLAIM = /\b(?:proves?|proven|demonstrates?|confirms?|causes?|caused|leads? to|led to|established|definitive)\b|证明|证实|导致|引起|必然|确定|明确|决定性/iu
 
 /** Labelled values such as `n = 30`, `d = 0.45`, `OR = 0.98`, `t(28) = 2.50`. */
-const LABELLED = /\b(n|d|OR|RR|HR|p|r|t|F|z|χ²|M|SD|SE)\s*(?:\([^)]*\))?\s*=\s*(-?\d*\.?\d+)/gu
+const LABELLED = /\b(n|d|OR|RR|HR|P|p|r|t|F|z|χ²|M|SD|SE)\s*(?:\([^)]*\))?\s*=\s*(-?\d*\.?\d+)/gu
 
 /** Extract quoted spans (`"..."`, `“...”`, `‘...’`, `'...'`) from a claim. */
 export function quotesOf(claim: string): string[] {
@@ -70,9 +77,49 @@ export function quotesOf(claim: string): string[] {
   return [...new Set(quotes.filter(quote => quote !== ''))]
 }
 
-/** Escape one literal for use inside a RegExp. */
-function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')
+/** Normalize text like core's normalizeText while retaining raw source offsets. */
+function normalizedWithOffsets(text: string): { text: string; starts: number[]; ends: number[] } {
+  let normalized = ''
+  const starts: number[] = []
+  const ends: number[] = []
+  let index = 0
+  while (index < text.length) {
+    const char = text[index]!
+    if (/[\u00AD\u200B-\u200D\uFEFF]/u.test(char)) {
+      index += 1
+      continue
+    }
+    if (/\s/u.test(char)) {
+      let end = index + 1
+      while (end < text.length && /\s/u.test(text[end]!)) end += 1
+      normalized += ' '
+      starts.push(index)
+      ends.push(end)
+      index = end
+      continue
+    }
+    let end = index + 1
+    while (end < text.length && /\p{M}/u.test(text[end]!)) end += 1
+    const piece = text.slice(index, end).normalize('NFKC')
+    for (let offset = 0; offset < piece.length; offset += 1) {
+      normalized += piece[offset]!
+      starts.push(index)
+      ends.push(end)
+    }
+    index = end
+  }
+  let start = 0
+  let stop = normalized.length
+  while (start < stop && normalized[start] === ' ') start += 1
+  while (stop > start && normalized[stop - 1] === ' ') stop -= 1
+  if (start !== 0 || stop !== normalized.length) {
+    normalized = normalized.slice(start, stop)
+    starts.splice(0, start)
+    ends.splice(0, start)
+    starts.length = stop - start
+    ends.length = stop - start
+  }
+  return { text: normalized, starts, ends }
 }
 
 /**
@@ -85,13 +132,15 @@ function locateQuote(quote: string, source: string): { found: boolean; charStart
   // Exact match first: the common case, and it yields the true raw span.
   const exact = source.indexOf(quote)
   if (exact !== -1) return { found: true, charStart: exact, charEnd: exact + quote.length }
-  // NFKC-normalized whitespace can differ from the source; match the same token
-  // sequence with flexible whitespace instead of guessing from the first token.
-  const tokens = needle.split(' ').filter(token => token !== '')
-  if (tokens.length > 0) {
-    const pattern = new RegExp(tokens.map(escapeRegExp).join('\\s+'), 'u')
-    const match = pattern.exec(source)
-    if (match !== null) return { found: true, charStart: match.index, charEnd: match.index + match[0].length }
+  // Normalize both sides (NFKC, zero-width removal, whitespace collapse) and
+  // map the match back to raw source offsets.
+  const mapped = normalizedWithOffsets(source)
+  const at = mapped.text.indexOf(needle)
+  if (at !== -1) {
+    const last = at + needle.length - 1
+    const charStart = mapped.starts[at]
+    const charEnd = mapped.ends[last]
+    if (charStart !== undefined && charEnd !== undefined) return { found: true, charStart, charEnd }
   }
   return { found: false, charStart: -1, charEnd: -1 }
 }
@@ -99,7 +148,7 @@ function locateQuote(quote: string, source: string): { found: boolean; charStart
 /** The sentence of the source that contains the (found) quote. */
 export function sentenceAround(source: string, charStart: number): string {
   if (charStart < 0) return ''
-  const boundaries = /[.!?]\s+/gu
+  const boundaries = /[.!?](?=\s)|\s*[。！？]\s*/gu
   let start = 0
   let end = source.length
   for (const match of source.matchAll(boundaries)) {
@@ -249,8 +298,8 @@ export function evaluateClaimText(input: ClaimEvaluationInput): ClaimEvaluationR
   const primary = located.find(quote => quote.found)
   const sentence = primary === undefined ? '' : sentenceAround(source, primary.charStart)
   if (primary !== undefined && sentence !== '') {
-    const sourceNegated = NEGATION.test(sentence)
-    const claimNegated = NEGATION.test(claim)
+    const sourceNegated = hasNegationCue(sentence)
+    const claimNegated = hasNegationCue(claim)
     // Only a directional fragment can be flipped: quoting a CI or a sample size
     // does not assert a direction, so a missing "not" there is not a mismatch.
     if (DIRECTION.test(primary.text) && sourceNegated !== claimNegated) {

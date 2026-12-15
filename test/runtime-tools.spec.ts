@@ -81,6 +81,14 @@ describe('runtime', () => {
     expect(again.claimId).toBe(initial.claimId)
   })
 
+  it('shares one evidence item for different claims anchoring the same spans', async () => {
+    const rt = runtime()
+    const first = await rt.check({ claim: 'The report says "the treatment group improved".', text: SOURCE })
+    const second = await rt.check({ claim: 'It confirms "the treatment group improved".', text: SOURCE })
+    expect(first.claimId).not.toBe(second.claimId)
+    expect(second.evidenceId).toBe(first.evidenceId)
+  })
+
   it('binds a locator to the textual snapshot, not the first snapshot', async () => {
     const rt = runtime()
     const port = rt.port()
@@ -108,6 +116,30 @@ describe('runtime', () => {
     const record = await port.buildRecord({ claimIds: [bound.claimId!] })
     const claim = (record as unknown as { claims: Array<{ locator?: { snapshotId: string } }> }).claims[0]
     expect(claim?.locator?.snapshotId).toBe(textual.snapshot.snapshotId)
+  })
+
+  it('refuses to bind a claim to a snapshot whose bytes were tampered', async () => {
+    const rt = runtime()
+    const port = rt.port()
+    const captured = await port.capture({
+      bytes: SOURCE,
+      mediaType: 'text/plain',
+      sourceRef: { kind: 'file', id: 'source.md', retrievedAt: AT.toISOString() },
+      capturedAt: AT.toISOString(),
+    })
+    const { evidence } = await port.addEvidence({
+      evidenceId: 'ev-tampered-test',
+      title: 'Tampered source',
+      sourceRef: { kind: 'file', id: 'source.md', retrievedAt: AT.toISOString() },
+      snapshotIds: [captured.snapshot.snapshotId],
+      anchors: [{ snapshotId: captured.snapshot.snapshotId, kind: 'record', value: 'field:text' }],
+      provenance: { plugin: 'test', version: '0.0.0', method: 'fixture', retrievedAt: AT.toISOString() },
+    })
+    const objectPath = path.join(workspace, '.claim-check', 'store', 'objects', captured.snapshot.snapshotId.slice('sha256:'.length))
+    await writeFile(objectPath, `${SOURCE} TAMPERED`, 'utf8')
+    await expect(
+      rt.bind({ claim: 'The trial reports "d = 0.45".', evidenceId: evidence.evidenceId }),
+    ).rejects.toMatchObject({ code: 'STORE_ERROR' })
   })
 })
 
