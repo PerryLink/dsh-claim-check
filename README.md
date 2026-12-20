@@ -6,7 +6,7 @@
 
 # dsh-claim-check
 
-Current version `0.1.19`.
+Current version `0.1.20`.
 
 **Does the source actually support the claim as written?**
 
