@@ -3,7 +3,7 @@
 # Every key below is a Config field (Schemastery schema); invalid values fail
 # the profile load loudly. All checks are local and deterministic — no network.
 - insert:
-    - id: dsh-claim-check
+    - id: perrylink-claim-check
       name: "@perrylink/dsh-claim-check"
       config:
         enabled: true
