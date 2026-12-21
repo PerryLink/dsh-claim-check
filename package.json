@@ -1,7 +1,7 @@
 {
   "name": "@perrylink/dsh-claim-check",
   "version": "0.1.20",
-  "description": "Deterministic claim support checking for DeepSeek Harness: verbatim quote spans, number matching, labelled-value contradiction, negation and hedging polarity against the cited sentence, REP v1 evidence/claim/verdict records and SARIF output. A paraphrase is reported as insufficient, never as supported.",
+  "description": "Deterministic claim support checking for DeepSeek Harness: verbatim quote spans, number matching, labelled-value contradiction, negation/hedging polarity against cited sentences, REP v1 records and SARIF output. Paraphrases are reported as insufficient.",
   "author": "PerryLink contributors",
   "repository": {
     "type": "git",
@@ -57,7 +57,7 @@
   ],
   "engines": {
     "node": ">=24.9.0 <25",
-    "dsh": ">=0.3.0-rc.4 <0.4.0"
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
   },
   "packageManager": "pnpm@12.16.1",
   "peerDependencies": {
