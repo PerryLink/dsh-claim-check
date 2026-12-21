@@ -56,7 +56,7 @@ for (const [index, caseItem] of cases.entries()) {
 
 const metrics = {
   dataset: { name: summary.dataset, version: summary.version, total: summary.total, cases: cases.length },
-  plugin: '@perrylink/dsh-claim-check',
+  plugin: 'dsh-claim-verify',
   verdictAccuracy: ratio(correct, cases.length),
   perLabel: Object.fromEntries(
     labels.map(label => [

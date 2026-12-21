@@ -16,7 +16,7 @@
       "frozenAt": "2026-11-08",
       "caseSha256": "016eaa67ba12ec1b3022e68dbc627b414c43733551fdd457b70dd1907e81d470"
     },
-    "plugin": "@perrylink/dsh-claim-check",
+    "plugin": "dsh-claim-verify",
     "correct": 48,
     "total": 50,
     "verdictAccuracy": 0.96,

@@ -4,7 +4,7 @@
  */
 
 import { defineTool } from '@deepseek-ai/dsh-tools'
-import type { CheckResult, Verdict } from '@perrylink/dsh-research-core'
+import type { CheckResult, Verdict } from 'dsh-research-core'
 import { renderClaimMarkdown, renderClaimSarif } from '../report.ts'
 import { VERSION } from '../version.ts'
 import { ERROR_SCHEMA } from './shared.ts'

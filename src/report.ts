@@ -3,7 +3,7 @@
  * @module dsh-claim-check/report
  */
 
-import type { CheckResult, Verdict } from '@perrylink/dsh-research-core'
+import type { CheckResult, Verdict } from 'dsh-research-core'
 
 /** Render a claim verdict as Markdown. */
 export function renderClaimMarkdown(claim: string, verdict: Verdict, checks: readonly CheckResult[]): string {

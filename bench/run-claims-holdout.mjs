@@ -146,7 +146,7 @@ for (const { caseItem, result } of results) {
 
 const metrics = {
   dataset: { name: summary.dataset, version: summary.version, total: summary.total, cases: cases.length, heldOut: summary.heldOut, frozenAt: summary.frozenAt, caseSha256: summary.caseSha256 },
-  plugin: '@perrylink/dsh-claim-check',
+  plugin: 'dsh-claim-verify',
   correct,
   total: cases.length,
   verdictAccuracy: ratio(correct, cases.length),

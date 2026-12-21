@@ -21,7 +21,7 @@ import {
   stableId,
   type CheckResult,
   type Verdict,
-} from '@perrylink/dsh-research-core'
+} from 'dsh-research-core'
 
 /** Input for {@link evaluateClaimText}. */
 export interface ClaimEvaluationInput {

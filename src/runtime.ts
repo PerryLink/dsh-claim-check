@@ -25,7 +25,7 @@ import {
   type ResearchRecord,
   type Snapshot,
   type Verdict,
-} from '@perrylink/dsh-research-core'
+} from 'dsh-research-core'
 import type { ResolvedConfig } from './config.ts'
 import { evaluateClaimText, type ClaimEvaluationResult } from './evaluate.ts'
 import { VERSION } from './version.ts'

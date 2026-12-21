@@ -4,7 +4,7 @@
 # the profile load loudly. All checks are local and deterministic — no network.
 - insert:
     - id: perrylink-claim-check
-      name: "@perrylink/dsh-claim-check"
+      name: "dsh-claim-verify"
       config:
         enabled: true
         root: .claim-check

@@ -6,7 +6,7 @@
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { validateRep } from '@perrylink/dsh-research-core'
+import { validateRep } from 'dsh-research-core'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { resolveConfig } from '../src/config.ts'
 import { ClaimCheckRuntime } from '../src/runtime.ts'
@@ -186,7 +186,7 @@ describe('tools', () => {
 describe('package', () => {
   it('VERSION matches package.json and the patch lists its keys', async () => {
     const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8')) as Record<string, unknown>
-    expect(pkg['name']).toBe('@perrylink/dsh-claim-check')
+    expect(pkg['name']).toBe('dsh-claim-verify')
     expect(pkg['version']).toBe(VERSION)
     expect(pkg['author']).toBe('PerryLink contributors')
     expect(pkg['dsh']).toEqual({ manifestVersion: 1, bundle: { patch: './cordis.patch.yml' } })
