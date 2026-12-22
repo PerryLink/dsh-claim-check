@@ -6,6 +6,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.24] - 2026-12-23
+
+- Maintenance release: sync the latest repository state, metadata and documentation.
+
 ## [0.1.23] - 2026-12-22
 
 - Repository and branding renamed from `PerryLink/dsh-claim-check` / `dsh-claim-check` to `dsh-claim-verify`; the npm package remains `dsh-claim-verify`. README links, image assets and repository metadata now use the new name.
