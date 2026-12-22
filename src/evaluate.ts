@@ -11,7 +11,7 @@
  * the same two strings. A paraphrase with no verbatim span is `insufficient`,
  * not "supported" — v0.1 does not pretend to do semantics.
  *
- * @module dsh-claim-check/evaluate
+ * @module dsh-claim-verify/evaluate
  */
 
 import {

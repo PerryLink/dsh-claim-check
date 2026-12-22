@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-claim-check: la llamada claim_check expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y la salida real">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-claim-verify/main/docs/assets/dsh-claim-verify-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-claim-verify: la llamada claim_check expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y la salida real">
 
 <sub>Tarjeta real del resultado de la herramienta: `claim_check` devuelve `disproven`: el fragmento citado se localiza literalmente en los caracteres 24–77, pero `0.80` no aparece entre los cuatro literales numéricos de la fuente y el valor etiquetado `d = 0.80` contradice el `d = 0.45` de la fuente; en el mismo turno se hicieron llamadas reales a `claim_bind` (verified) y `claim_report` (Markdown + SARIF).</sub>
 
-# dsh-claim-check
+# dsh-claim-verify
 
-Versión actual `0.1.22`.
+Versión actual `0.1.23`.
 
 **¿La fuente respalda realmente la afirmación tal como está escrita?**
 
@@ -31,8 +31,8 @@ Versión actual `0.1.22`.
 - **Integración REP** — instantánea de la fuente + afirmación + veredicto + comprobaciones forman un registro válido; `claim_bind` comprueba contra evidencia ya almacenada por `doc_anchor` / `cite_verify`.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-flow-v5-light.svg" width="100%" alt="dsh-claim-check estructura: una afirmación y el texto de su fuente pasan por localización de fragmentos literales, coincidencia de números, comparación de valores etiquetados y comprobaciones de polaridad/fuerza, produciendo checks[] y un veredicto derivado que se sella en un registro REP v1 de evidencia, afirmación y veredicto">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-claim-verify/main/docs/assets/dsh-claim-verify-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-claim-verify/main/docs/assets/dsh-claim-verify-flow-v5-light.svg" width="100%" alt="dsh-claim-verify estructura: una afirmación y el texto de su fuente pasan por localización de fragmentos literales, coincidencia de números, comparación de valores etiquetados y comprobaciones de polaridad/fuerza, produciendo checks[] y un veredicto derivado que se sella en un registro REP v1 de evidencia, afirmación y veredicto">
 </picture>
 
 *Estructura: extraer → comparar → registrar; `checks[]` y `verdict` son las dos salidas, y una paráfrasis sin fragmento literal es `insufficient` en lugar de "respaldada". Las etiquetas de token dentro del diagrama son los nombres reales de las herramientas y de las comprobaciones, así que la misma imagen sirve para los cinco idiomas.*
@@ -101,9 +101,9 @@ dsh --profile <name> --dump-config | grep dsh-claim-verify
 
 ## Evaluación
 
-El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-claim-check-tool-card-2026-12-13.png`: la salida real de la herramienta se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; este repositorio no incluye `samples/quickstart`, así que la entrada es la entrada legal mínima construida a partir del esquema de la herramienta y el README, marcada `input_constructed: true` en el spec; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-claim-verify-tool-card-2026-12-13.png`: la salida real de la herramienta se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; este repositorio no incluye `samples/quickstart`, así que la entrada es la entrada legal mínima construida a partir del esquema de la herramienta y el README, marcada `input_constructed: true` en el spec; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
 
-![dsh-claim-check benchmark: la salida real sobre la línea base de regresión de 50 afirmaciones congeladas — exactitud del veredicto 1, tasa de sobreafirmación 0, tasa de falsas alarmas en afirmaciones respaldadas 0](https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-demo.gif)
+![dsh-claim-verify benchmark: la salida real sobre la línea base de regresión de 50 afirmaciones congeladas — exactitud del veredicto 1, tasa de sobreafirmación 0, tasa de falsas alarmas en afirmaciones respaldadas 0](https://raw.githubusercontent.com/PerryLink/dsh-claim-verify/main/docs/assets/dsh-claim-verify-demo.gif)
 
 *Mockup ilustrativo: fotogramas renderizados a partir de la salida real del comando; no es una captura de pantalla.*
 

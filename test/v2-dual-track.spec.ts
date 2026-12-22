@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildDualTrackClaimVerdict } from '../src/v2-dual-track.js';
 
-describe('dsh-claim-check v2 dual-track evidence isolation', () => {
+describe('dsh-claim-verify v2 dual-track evidence isolation', () => {
   it('isolates deterministic literal track from semantic NLI track', () => {
     const v = buildDualTrackClaimVerdict({
       claimId: 'cl-1',

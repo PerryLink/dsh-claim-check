@@ -1,4 +1,4 @@
-# dsh-claim-check bundle patch: mount the claim support tools.
+# dsh-claim-verify bundle patch: mount the claim support tools.
 #
 # Every key below is a Config field (Schemastery schema); invalid values fail
 # the profile load loudly. All checks are local and deterministic — no network.

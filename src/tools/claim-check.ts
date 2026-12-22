@@ -1,6 +1,6 @@
 /**
  * `claim_check` — does the source support the claim as written?
- * @module dsh-claim-check/tools/claim-check
+ * @module dsh-claim-verify/tools/claim-check
  */
 
 import { defineTool } from '@deepseek-ai/dsh-tools'
@@ -32,7 +32,7 @@ export function makeClaimCheckTool(runtime: ClaimCheckRuntime) {
   return defineTool({
     name: 'claim_check',
     description: [
-      'Check whether a claim is supported by a source text, deterministically (dsh-claim-check).',
+      'Check whether a claim is supported by a source text, deterministically (dsh-claim-verify).',
       '',
       'Checks: (1) every quoted span in the claim occurs verbatim in the source; (2) every number in the claim occurs in the source; (3) a labelled value (n, d, OR, p, …) that contradicts the source value with the same label disproves the claim; (4) the polarity and strength of the sentence the quote came from (negation, hedging) must match the claim.',
       '',

@@ -1,8 +1,8 @@
 [
   {
-    "path": "docs/assets/dsh-claim-check-tool-card-2026-12-13.png",
+    "path": "docs/assets/dsh-claim-verify-tool-card-2026-12-13.png",
     "kind": "tool-result-card",
-    "alt": "dsh-claim-check real tool-result card: the claim_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output",
+    "alt": "dsh-claim-verify real tool-result card: the claim_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output",
     "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the claim_check tool result from a fixture session built with the plugin's real output on a constructed synthetic source paragraph — verdict disproven, the quoted span located verbatim at characters 24–77, the number 0.80 absent from the source and the labelled value d = 0.80 contradicting the source's d = 0.45; the same turn made real claim_bind (verified) and claim_report (Markdown + SARIF) calls. Not a mockup.",
     "real": true,
     "input_constructed": true,
@@ -11,7 +11,7 @@
     "viewport": "1440x900",
     "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-x/toolview-claim-check-20261213/session.v4.jsonl",
     "session_id": "toolview-claim-check-20261213",
-    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-x/scripts/capture-real-x.mjs <token-url-file> toolview-claim-check-20261213 claim_check docs/assets/dsh-claim-check-tool-card-2026-12-13.png facts.json",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-x/scripts/capture-real-x.mjs <token-url-file> toolview-claim-check-20261213 claim_check docs/assets/dsh-claim-verify-tool-card-2026-12-13.png facts.json",
     "selectors": {
       "tool_card": "[data-tool=\"claim_check\"]",
       "card_state_ok": "[data-tool=\"claim_check\"][data-state=\"ok\"]",

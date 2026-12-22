@@ -1,6 +1,6 @@
 /**
  * `claim_bind` — check a claim against an evidence item already in the REP store.
- * @module dsh-claim-check/tools/claim-bind
+ * @module dsh-claim-verify/tools/claim-bind
  */
 
 import { defineTool } from '@deepseek-ai/dsh-tools'
@@ -31,7 +31,7 @@ export function makeClaimBindTool(runtime: ClaimCheckRuntime) {
   return defineTool({
     name: 'claim_bind',
     description: [
-      'Check a claim against an evidence snapshot already stored by doc_anchor / cite_verify / another research plugin (dsh-claim-check).',
+      'Check a claim against an evidence snapshot already stored by doc_anchor / cite_verify / another research plugin (dsh-claim-verify).',
       '',
       'Reads the textual snapshot of the evidence from the REP store and applies the same deterministic checks as claim_check (verbatim span, numbers, labelled values, polarity/strength). The resulting claim + verdict are written to the same store.',
     ].join('\n'),

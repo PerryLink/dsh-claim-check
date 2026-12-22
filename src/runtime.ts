@@ -5,7 +5,7 @@
  * the evidence snapshot, the claim registration and the checks that justify the
  * verdict. A later reader can recompute every check from the stored bytes.
  *
- * @module dsh-claim-check/runtime
+ * @module dsh-claim-verify/runtime
  */
 
 import { mkdir, readFile, realpath, stat, writeFile } from 'node:fs/promises'
@@ -233,7 +233,7 @@ export class ClaimCheckRuntime {
         sourceRef: evidenceSourceRef,
         snapshotIds: [captured.snapshot.snapshotId],
         anchors: withSnapshot,
-        provenance: { plugin: 'dsh-claim-check', version: VERSION, method: 'quote-span+number-match+polarity', retrievedAt: captured.snapshot.capturedAt },
+        provenance: { plugin: 'dsh-claim-verify', version: VERSION, method: 'quote-span+number-match+polarity', retrievedAt: captured.snapshot.capturedAt },
       })
       await port.addClaim({
         claimId,

@@ -1,4 +1,4 @@
-# dsh-claim-check × held-out claims (claims-heldout v0.1.0, 50 cases)
+# dsh-claim-verify × held-out claims (claims-heldout v0.1.0, 50 cases)
 
 **Frozen:** 2026-11-08 · `sha256:016eaa67ba12ec1b3022e68dbc627b414c43733551fdd457b70dd1907e81d470` (verified at run time)
 

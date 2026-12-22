@@ -1,6 +1,6 @@
 /**
  * Markdown and SARIF rendering for claim verdicts.
- * @module dsh-claim-check/report
+ * @module dsh-claim-verify/report
  */
 
 import type { CheckResult, Verdict } from 'dsh-research-core'
@@ -39,6 +39,6 @@ export function renderClaimSarif(claim: string, verdict: Verdict, checks: readon
   return {
     $schema: 'https://json.schemastore.org/sarif-2.1.0.json',
     version: '2.1.0',
-    runs: [{ tool: { driver: { name: 'dsh-claim-check', version } }, results }],
+    runs: [{ tool: { driver: { name: 'dsh-claim-verify', version } }, results }],
   }
 }

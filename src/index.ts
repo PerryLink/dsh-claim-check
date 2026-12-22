@@ -1,5 +1,5 @@
 /**
- * `dsh-claim-check` — deterministic claim support checking.
+ * `dsh-claim-verify` — deterministic claim support checking.
  *
  * Three tools: claim_check (against inline text or a file), claim_bind (against
  * stored evidence), claim_report (Markdown + SARIF). Verdicts come from verbatim
@@ -7,7 +7,7 @@
  * sentence. Paraphrases are `insufficient`, never "supported".
  *
  * Function plugin — no default export.
- * @module dsh-claim-check
+ * @module dsh-claim-verify
  */
 
 import type { Context } from '@deepseek-ai/cordis'

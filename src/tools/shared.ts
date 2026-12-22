@@ -1,6 +1,6 @@
 /**
  * Shared tool schema fragments.
- * @module dsh-claim-check/tools/shared
+ * @module dsh-claim-verify/tools/shared
  */
 
 /** The failure branch. */

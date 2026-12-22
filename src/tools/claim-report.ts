@@ -1,6 +1,6 @@
 /**
  * `claim_report` — render a verdict as Markdown + SARIF.
- * @module dsh-claim-check/tools/claim-report
+ * @module dsh-claim-verify/tools/claim-report
  */
 
 import { defineTool } from '@deepseek-ai/dsh-tools'
@@ -28,7 +28,7 @@ export function makeClaimReportTool() {
   return defineTool({
     name: 'claim_report',
     description: [
-      'Render a claim verdict as a Markdown report and a SARIF 2.1.0 log (dsh-claim-check).',
+      'Render a claim verdict as a Markdown report and a SARIF 2.1.0 log (dsh-claim-verify).',
       '',
       'Pass the claim, the verdict and the checks returned by claim_check / claim_bind. Failed and warning checks become SARIF results; the Markdown states explicitly what the verdict does and does not mean.',
     ].join('\n'),

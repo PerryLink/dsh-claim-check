@@ -1,4 +1,4 @@
-// Held-out claim-support benchmark adapter for dsh-claim-check.
+// Held-out claim-support benchmark adapter for dsh-claim-verify.
 //
 // Reads the frozen `dsh-research-bench/data/claims-heldout` cases, verifies the
 // SHA-256 freeze record before doing any evaluation, then measures the same
@@ -206,7 +206,7 @@ const format = value => (value === null ? 'n/a' : Number(value).toFixed(2))
 const baselineValue = (key, fallback) => (baselineComparison === null ? 'n/a' : format(fallback(baselineComparison, key)))
 const baselineLabel = baselineComparison === null ? 'regression baseline' : `regression baseline (\`${baselineComparison.dataset}\` v${baselineComparison.version})`
 const markdown = []
-markdown.push(`# dsh-claim-check × held-out claims (${summary.dataset} v${summary.version}, ${cases.length} cases)`)
+markdown.push(`# dsh-claim-verify × held-out claims (${summary.dataset} v${summary.version}, ${cases.length} cases)`)
 markdown.push('')
 markdown.push(`**Frozen:** ${summary.frozenAt} · \`sha256:${actualSha256}\` (verified at run time)`)
 markdown.push('')

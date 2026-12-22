@@ -1,7 +1,7 @@
 /**
  * Package version, single-sourced (pinned to package.json by the test suite).
- * @module dsh-claim-check/version
+ * @module dsh-claim-verify/version
  */
 
 /** The package version. */
-export const VERSION = '0.1.22'
+export const VERSION = '0.1.23'

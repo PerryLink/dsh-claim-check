@@ -1,4 +1,4 @@
-// Claim-support benchmark adapter for dsh-claim-check.
+// Claim-support benchmark adapter for dsh-claim-verify.
 //
 // Reads dsh-research-bench `data/claims/cases.jsonl`, evaluates each claim
 // against its frozen source paragraph with the plugin's pure evaluator, and
@@ -80,7 +80,7 @@ if (jsonFlag !== -1 && process.argv[jsonFlag + 1] !== undefined) {
   writeFileSync(process.argv[jsonFlag + 1], `${JSON.stringify(report, null, 2)}\n`, 'utf8')
 }
 
-console.log(`# dsh-claim-check × dsh-research-bench (${summary.dataset} v${summary.version}, ${cases.length} cases)`)
+console.log(`# dsh-claim-verify × dsh-research-bench (${summary.dataset} v${summary.version}, ${cases.length} cases)`)
 console.log('')
 console.log('| metric | value |')
 console.log('|---|---:|')

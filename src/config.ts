@@ -1,6 +1,6 @@
 /**
- * Config schema and resolution for `dsh-claim-check`.
- * @module dsh-claim-check/config
+ * Config schema and resolution for `dsh-claim-verify`.
+ * @module dsh-claim-verify/config
  */
 
 import path from 'node:path'

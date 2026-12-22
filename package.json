@@ -1,15 +1,15 @@
 {
   "name": "dsh-claim-verify",
-  "version": "0.1.22",
+  "version": "0.1.23",
   "description": "Deterministic claim support checking for DeepSeek Harness: verbatim quote spans, number matching, labelled-value contradiction, negation/hedging polarity against cited sentences, REP v1 records and SARIF output. Paraphrases are reported as insufficient.",
   "author": "PerryLink contributors",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/PerryLink/dsh-claim-check.git"
+    "url": "git+https://github.com/PerryLink/dsh-claim-verify.git"
   },
-  "homepage": "https://github.com/PerryLink/dsh-claim-check#readme",
+  "homepage": "https://github.com/PerryLink/dsh-claim-verify#readme",
   "bugs": {
-    "url": "https://github.com/PerryLink/dsh-claim-check/issues"
+    "url": "https://github.com/PerryLink/dsh-claim-verify/issues"
   },
   "private": false,
   "type": "module",

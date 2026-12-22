@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-tool-card-2026-12-13.png" width="100%" alt="dsh-claim-check real tool-result card: the claim_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-claim-verify/main/docs/assets/dsh-claim-verify-tool-card-2026-12-13.png" width="100%" alt="dsh-claim-verify real tool-result card: the claim_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output">
 
 <sub>Real tool-result card: `claim_check` returns `disproven` — the quoted span is located verbatim at characters 24–77, but `0.80` is absent from the source's four numeric literals, and the labelled value `d = 0.80` contradicts the source's `d = 0.45`; the same turn also made real `claim_bind` (verified) and `claim_report` (Markdown + SARIF) calls.</sub>
 
-# dsh-claim-check
+# dsh-claim-verify
 
-Current version `0.1.22`.
+Current version `0.1.23`.
 
 **Does the source actually support the claim as written?**
 
@@ -31,8 +31,8 @@ Current version `0.1.22`.
 - **REP integration** — source snapshot + claim + verdict + checks become a valid record; `claim_bind` checks against evidence already stored by `doc_anchor` / `cite_verify`.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-flow-v5-light.svg" width="100%" alt="dsh-claim-check structure: a claim and its source text go through verbatim span location, number matching, labelled-value comparison and polarity/strength checks, producing checks[] and a derived verdict that is sealed into a REP v1 evidence, claim and verdict record">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-claim-verify/main/docs/assets/dsh-claim-verify-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-claim-verify/main/docs/assets/dsh-claim-verify-flow-v5-light.svg" width="100%" alt="dsh-claim-verify structure: a claim and its source text go through verbatim span location, number matching, labelled-value comparison and polarity/strength checks, producing checks[] and a derived verdict that is sealed into a REP v1 evidence, claim and verdict record">
 </picture>
 
 *Structure: extract → compare → record; `checks[]` and `verdict` are the two outputs, and a paraphrase with no verbatim span is `insufficient` rather than "supported". The token labels inside the diagram are the real tool and check names, so the same picture serves all five languages.*
@@ -101,9 +101,9 @@ dsh --profile <name> --dump-config | grep dsh-claim-verify
 
 ## Evaluation
 
-The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-claim-check-tool-card-2026-12-13.png`: the tool's genuine output was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; this repository ships no `samples/quickstart`, so the input is the smallest legal input constructed from the tool schema and README and the spec flags it `input_constructed: true`; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-claim-verify-tool-card-2026-12-13.png`: the tool's genuine output was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; this repository ships no `samples/quickstart`, so the input is the smallest legal input constructed from the tool schema and README and the spec flags it `input_constructed: true`; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
 
-![dsh-claim-check benchmark: the real stdout over the frozen 50-case claims regression baseline — verdict accuracy 1, over-claim rate 0, false-alarm rate on supported claims 0](https://raw.githubusercontent.com/PerryLink/dsh-claim-check/main/docs/assets/dsh-claim-check-demo.gif)
+![dsh-claim-verify benchmark: the real stdout over the frozen 50-case claims regression baseline — verdict accuracy 1, over-claim rate 0, false-alarm rate on supported claims 0](https://raw.githubusercontent.com/PerryLink/dsh-claim-verify/main/docs/assets/dsh-claim-verify-demo.gif)
 
 *Illustrative mockup — frames rendered from the real command output; not a screenshot.*
 
