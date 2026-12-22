@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "断言支撑核对",
-    "description": "来源原文是否真的支持这条断言？逐字节、确定性、可复算：逐字片段、数字、带标签的数值、否定与限定。转述按 insufficient 处理，绝不报“支持”。"
+    "description": "逐字节、确定性核对来源原文是否支撑断言：检查逐字片段、数字字面量、带标签数值、否定极性与限定强度，并输出 REP v1 记录与 SARIF。",
+    "detail": "提供 claim_check、claim_bind 与 claim_report 三个工具，支持对接 doc_anchor / cite_verify 已入库证据，将无逐字依据的转述诚实标记为 insufficient。"
   }
 }

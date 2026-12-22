@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Claim Check",
-    "description": "Does the source actually support the claim as written?"
+    "description": "Deterministic claim support checking against cited source text: verbatim quote spans, numbers, labelled values, negation polarity, and hedging strength.",
+    "detail": "Provides claim_check, claim_bind, and claim_report tools that write REP v1 records and SARIF 2.1.0 output, reporting paraphrases without verbatim spans as insufficient."
   }
 }
