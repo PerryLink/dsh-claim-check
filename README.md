@@ -26,7 +26,9 @@ Install into your DeepSeek Harness profile:
 dsh plugin --profile <name> add dsh-claim-verify
 ```
 
-Use `claim_check` to verify a claim against a source excerpt, `claim_bind` to link existing `dsh-doc-anchor` or `dsh-cite-verify` REP evidence, and `claim_report` to export Markdown and SARIF 2.1.0 diagnostics.
+Use `claim_check` to verify a claim against a source excerpt, `claim_bind` to link existing `dsh-doc-anchor` or `dsh-cite-verify` REP evidence, and `claim_report` to export Markdown and SARIF 2.1.0 diagnostics — for example, ask in chat: *"Use `claim_check` to verify whether the claim 'effect size was d = 0.80' matches the source quote 'the observed effect was d = 0.45'."*
+
+> **Deterministic verdict note**: Paraphrased claims without matching verbatim spans or literals intentionally return `insufficient` rather than `supported` — this is conservative by design, not a parser error.
 
 ## Core Capabilities
 
